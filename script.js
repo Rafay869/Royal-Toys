@@ -497,7 +497,7 @@ function showCopyToast() {
 }
 
 async function copyPhoneNumber() {
-  const number = "0300 0289578";
+  const number = "+92 300 0289578";
 
   try {
     await navigator.clipboard.writeText(number);
