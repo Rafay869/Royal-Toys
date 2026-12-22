@@ -1354,6 +1354,7 @@ footer { border-top: 1px solid var(--metal); background: #0d0d10; }
 
 @media (max-width: 640px) {
   .nav-panel { top: 68px; }
+  .toy-image img { opacity: 1; }
   #home,
   #catalog,
   #visit { scroll-margin-top: 68px; }

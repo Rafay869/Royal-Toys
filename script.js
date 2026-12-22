@@ -1,19 +1,19 @@
 const toys = [
-  { name: "Precision Drive Alloy Pickup Truck", category: "cars", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.55 AM.jpg" },
-  { name: "Revolt RC Luxury SUV (Black/White)", category: "rc", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.55 AM (1).jpg" },
-  { name: "Winter Dress Baby Dolls (Set of 2)", category: "dolls", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.54 AM (2).jpg" },
-  { name: "Pink Teddy Bear with Rose Bouquet", category: "dolls", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.54 AM (1).jpg" },
-  { name: "Princess Fashion Dolls (4 Colors)", category: "dolls", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.53 AM (1).jpg" },
-  { name: "Airliner Toy Airplane (36cm)", category: "cars", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.54 AM.jpg" },
-  { name: "RC Off-Road Monster Buggy", category: "rc", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.52 AM.jpg" },
-  { name: "Pink Toy Kitchen / Dressing Set", category: "dolls", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.52 AM (1).jpg" },
-  { name: "Toy AWM Sniper Rifle with Binoculars", category: "creative", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.23.53 AM.jpg" },
-  { name: "Revolt RC Defender SUV", category: "rc", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.24.42 AM.jpg" },
-  { name: "Remote Control City Bus (2.4GHz)", category: "rc", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.24.45 AM.jpg" },
-  { name: "RC Transforming Robot Car", category: "rc", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.24.43 AM.jpg" },
-  { name: "Thunder Charge Fighter Jet Drone", category: "rc", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.24.57 AM (2).jpg" },
-  { name: "Drone S16 Pro (Foldable Camera)", category: "rc", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.24.57 AM (1).jpg" },
-  { name: "Rechargeable 3D Pen + 3 Filaments", category: "creative", price: "Ask at Shop", img: "images/WhatsApp Image 2026-12-22 at 12.24.57 AM.jpg" }
+  { name: "Precision Drive Alloy Pickup Truck", category: "cars", price: "Ask at Shop", img: "images/toy-9.jpg" },
+  { name: "Revolt RC Luxury SUV (Black/White)", category: "rc", price: "Ask at Shop", img: "images/toy-8.jpg" },
+  { name: "Winter Dress Baby Dolls (Set of 2)", category: "dolls", price: "Ask at Shop", img: "images/toy-6.jpg" },
+  { name: "Pink Teddy Bear with Rose Bouquet", category: "dolls", price: "Ask at Shop", img: "images/toy-5.jpg" },
+  { name: "Princess Fashion Dolls (4 Colors)", category: "dolls", price: "Ask at Shop", img: "images/toy-3.jpg" },
+  { name: "Airliner Toy Airplane (36cm)", category: "cars", price: "Ask at Shop", img: "images/toy-7.jpg" },
+  { name: "RC Off-Road Monster Buggy", category: "rc", price: "Ask at Shop", img: "images/toy-2.jpg" },
+  { name: "Pink Toy Kitchen / Dressing Set", category: "dolls", price: "Ask at Shop", img: "images/toy-1.jpg" },
+  { name: "Toy AWM Sniper Rifle with Binoculars", category: "creative", price: "Ask at Shop", img: "images/toy-4.jpg" },
+  { name: "Revolt RC Defender SUV", category: "rc", price: "Ask at Shop", img: "images/toy-10.jpg" },
+  { name: "Remote Control City Bus (2.4GHz)", category: "rc", price: "Ask at Shop", img: "images/toy-12.jpg" },
+  { name: "RC Transforming Robot Car", category: "rc", price: "Ask at Shop", img: "images/toy-11.jpg" },
+  { name: "Thunder Charge Fighter Jet Drone", category: "rc", price: "Ask at Shop", img: "images/toy-14.jpg" },
+  { name: "Drone S16 Pro (Foldable Camera)", category: "rc", price: "Ask at Shop", img: "images/toy-13.jpg" },
+  { name: "Rechargeable 3D Pen + 3 Filaments", category: "creative", price: "Ask at Shop", img: "images/toy-15.jpg" }
 ];
 
 const phoneNumber = "923000289578";
