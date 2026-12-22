@@ -1295,6 +1295,21 @@ footer { border-top: 1px solid var(--metal); background: #0d0d10; }
   .eyebrow { font-size: 10px; letter-spacing: 2px; }
   .hero-actions { width: 100%; }
   .catalog { padding: 70px 0 82px; }
+  .toy-grid { display: grid; }
+  .toy-card,
+  .reveal-ready,
+  .reveal-ready.revealed {
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    transform: none;
+  }
+  .toy-image img {
+    opacity: 1;
+    visibility: visible;
+  }
   .catalog-note {
     align-items: stretch;
     flex-direction: column;

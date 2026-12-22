@@ -36,7 +36,11 @@ try {
 }
 
 function persistSavedToys() {
-  localStorage.setItem("royalToysSaved", JSON.stringify(savedNames));
+  try {
+    localStorage.setItem("royalToysSaved", JSON.stringify(savedNames));
+  } catch (error) {
+    // Saved toys can still work for the current page when storage is unavailable.
+  }
   updateSavedCount();
   updateQuickViewSave();
   renderShortlist();
@@ -76,7 +80,7 @@ function escapeHtml(value) {
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function revealElement(element) {
-  if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+  if (window.innerWidth <= 720 || prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
     element.classList.add("revealed");
     return;
   }
@@ -93,9 +97,48 @@ if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
       revealObserver.unobserve(entry.target);
     });
   }, { rootMargin: "0px 0px -8%", threshold: 0.12 });
+  window.setTimeout(() => {
+    document.querySelectorAll(".reveal-ready:not(.revealed)").forEach(element => {
+      element.classList.add("revealed");
+    });
+  }, 2500);
+}
+
+function renderCatalogFallback(category = "all") {
+  if (!grid) return;
+  const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  const fallbackItems = toys.filter(toy => {
+    const matchesCategory = category === "all" || toy.category === category;
+    const matchesSearch = !searchTerm ||
+      toy.name.toLowerCase().includes(searchTerm) ||
+      toy.category.toLowerCase().includes(searchTerm);
+    return matchesCategory && matchesSearch;
+  });
+  grid.innerHTML = fallbackItems.map(toy => {
+    const message = encodeURIComponent(`Assalam-o-Alaikum Royal Toys! Kya "${toy.name}" shop par available hai? Price bata dein.`);
+    return `
+      <article class="toy-card" style="opacity:1;transform:none">
+        <button class="toy-image-button" type="button" onclick="location.hash='visit'" aria-label="Visit shop for ${escapeHtml(toy.name)}">
+          <div class="toy-image">
+            <img src="${encodeURI(toy.img)}" alt="${escapeHtml(toy.name)}" loading="eager" decoding="async" style="opacity:1">
+          </div>
+        </button>
+        <div class="toy-content">
+          <span class="toy-category">${escapeHtml(toy.category)}</span>
+          <h3>${escapeHtml(toy.name)}</h3>
+          <p class="toy-price">${toy.price}</p>
+          <a href="https://wa.me/${phoneNumber}?text=${message}" target="_blank" rel="noopener" class="toy-link">Check availability</a>
+        </div>
+      </article>
+    `;
+  }).join("");
+  itemCount.textContent = `Showing ${fallbackItems.length} ${fallbackItems.length === 1 ? "toy" : "toys"}`;
+  emptyState.hidden = fallbackItems.length !== 0;
+  grid.hidden = fallbackItems.length === 0;
 }
 
 function renderToys(category = "all") {
+  try {
   activeCategory = category;
   grid.innerHTML = "";
   const searchTerm = searchInput.value.trim().toLowerCase();
@@ -154,6 +197,10 @@ function renderToys(category = "all") {
   itemCount.textContent = `Showing ${filtered.length} ${noun}`;
   emptyState.hidden = filtered.length !== 0;
   grid.hidden = filtered.length === 0;
+  } catch (error) {
+    console.error("Catalog rendering failed; using fallback.", error);
+    renderCatalogFallback(category);
+  }
 }
 
 const quickView = document.getElementById("quick-view");
@@ -413,24 +460,27 @@ window.addEventListener("resize", () => {
   navDropdownToggle.setAttribute("aria-expanded", "false");
 });
 
-const sectionObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
+let sectionObserver = null;
+if ("IntersectionObserver" in window) {
+  sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
 
-    navLinks.forEach(link => {
-      const isActive = link.getAttribute("href") === `#${entry.target.id}`;
-      link.classList.toggle("active", isActive);
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
+      navLinks.forEach(link => {
+        const isActive = link.getAttribute("href") === `#${entry.target.id}`;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
     });
-  });
-}, { rootMargin: "-35% 0px -55%", threshold: 0 });
+  }, { rootMargin: "-35% 0px -55%", threshold: 0 });
+}
 
 navigationSections.forEach(section => {
-  sectionObserver.observe(section);
+  if (sectionObserver) sectionObserver.observe(section);
   revealElement(section);
 });
 
