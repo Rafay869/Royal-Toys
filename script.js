@@ -607,3 +607,24 @@ function setupMagneticButton(button) {
 }
 
 document.querySelectorAll(".hero-actions .button, .floating-whatsapp").forEach(setupMagneticButton);
+
+const heroLogoEmblem = document.querySelector(".hero-logo-emblem");
+
+function setupHeroLogoTilt() {
+  if (!heroLogoEmblem || !fineHover.matches || prefersReducedMotion.matches) return;
+
+  heroLogoEmblem.addEventListener("mousemove", event => {
+    const rect = heroLogoEmblem.getBoundingClientRect();
+    const normalizedX = (event.clientX - rect.left) / rect.width - 0.5;
+    const normalizedY = (event.clientY - rect.top) / rect.height - 0.5;
+    const rotateY = Math.max(-6, Math.min(6, normalizedX * 12));
+    const rotateX = Math.max(-6, Math.min(6, normalizedY * -12));
+    heroLogoEmblem.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`;
+  });
+
+  heroLogoEmblem.addEventListener("mouseleave", () => {
+    heroLogoEmblem.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0px)";
+  });
+}
+
+setupHeroLogoTilt();
