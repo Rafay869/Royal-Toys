@@ -88,6 +88,36 @@ function revealElement(element) {
   revealObserver.observe(element);
 }
 
+const fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+function setupCardTilt(card) {
+  if (!fineHover.matches || prefersReducedMotion.matches) return;
+
+  const glare = card.querySelector(".card-glare");
+  card.addEventListener("mousemove", event => {
+    const rect = card.getBoundingClientRect();
+    const x = Math.max(0, Math.min(event.clientX - rect.left, rect.width));
+    const y = Math.max(0, Math.min(event.clientY - rect.top, rect.height));
+    const normalizedX = x / rect.width - 0.5;
+    const normalizedY = y / rect.height - 0.5;
+    const rotateY = Math.max(-8, Math.min(8, normalizedX * 16));
+    const rotateX = Math.max(-8, Math.min(8, normalizedY * -16));
+
+    card.classList.add("is-tilting");
+    card.style.transform = `translateY(-4px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    if (glare) glare.style.background = `radial-gradient(circle at ${((x / rect.width) * 100).toFixed(1)}% ${((y / rect.height) * 100).toFixed(1)}%, rgba(208, 208, 214, 0.14), transparent 60%)`;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.classList.remove("is-tilting");
+    card.style.transform = "rotateX(0deg) rotateY(0deg)";
+    if (glare) {
+      glare.style.opacity = "0";
+      glare.style.background = "radial-gradient(circle at 50% 50%, rgba(208, 208, 214, .14), transparent 60%)";
+    }
+  });
+}
+
 let revealObserver = null;
 if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
   try {
@@ -123,6 +153,7 @@ function renderCatalogFallback(category = "all") {
     const message = encodeURIComponent(`Assalam-o-Alaikum Royal Toys! Kya "${toy.name}" shop par available hai? Price bata dein.`);
     return `
       <article class="toy-card" style="opacity:1;transform:none">
+        <span class="card-glare" aria-hidden="true"></span>
         <button class="toy-image-button" type="button" onclick="location.hash='visit'" aria-label="Visit shop for ${escapeHtml(toy.name)}">
           <div class="toy-image">
             <img src="${encodeURI(toy.img)}" alt="${escapeHtml(toy.name)}" loading="eager" decoding="async" style="opacity:1">
@@ -168,6 +199,7 @@ function renderToys(category = "all") {
     card.className = "toy-card";
     card.tabIndex = 0;
     card.innerHTML = `
+        <span class="card-glare" aria-hidden="true"></span>
       <button class="save-toy${isToySaved(toy) ? " saved" : ""}" type="button" aria-label="${isToySaved(toy) ? "Remove" : "Save"} ${escapeHtml(toy.name)}" aria-pressed="${isToySaved(toy)}">${isToySaved(toy) ? "&#9829;" : "&#9825;"}</button>
       <button class="toy-image-button" type="button" aria-label="Quick view ${escapeHtml(toy.name)}">
         <div class="toy-image">
@@ -195,6 +227,7 @@ function renderToys(category = "all") {
     if (cardImage.complete) markImageLoaded();
     else cardImage.addEventListener("load", markImageLoaded, { once: true });
     grid.appendChild(card);
+    setupCardTilt(card);
     revealElement(card);
   });
 
@@ -542,3 +575,35 @@ scrollTopButton.addEventListener("click", () => {
 
 window.addEventListener("scroll", updateScrollTopButton, { passive: true });
 updateScrollTopButton();
+
+const scrollProgress = document.querySelector(".scroll-progress span");
+
+function updateScrollProgress() {
+  if (!scrollProgress) return;
+  const scrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  const progress = Math.max(0, Math.min(window.scrollY / scrollable, 1));
+  scrollProgress.style.transform = `scaleX(${progress})`;
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
+
+function setupMagneticButton(button) {
+  if (!fineHover.matches || prefersReducedMotion.matches) return;
+
+  button.addEventListener("mousemove", event => {
+    const rect = button.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    const shiftX = Math.max(-4, Math.min(4, x * 0.12));
+    const shiftY = Math.max(-4, Math.min(4, y * 0.12));
+    button.style.transform = `translate(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px)`;
+  });
+
+  button.addEventListener("mouseleave", () => {
+    button.style.transform = "translate(0px, 0px)";
+  });
+}
+
+document.querySelectorAll(".hero-actions .button, .floating-whatsapp").forEach(setupMagneticButton);
