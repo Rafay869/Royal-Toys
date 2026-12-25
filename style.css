@@ -350,63 +350,126 @@ img, video, iframe { max-width: 100%; }
   from { transform: scale(1); }
   to { transform: scale(1.055); }
 }
-.hero-inner { position: relative; z-index: 1; }
-.hero-logo-stage {
-  width: 132px;
-  height: 132px;
-  position: relative;
-  margin: 0 0 18px;
-  perspective: 1000px;
-  transform-style: preserve-3d;
-  animation: hero-logo-float 6s ease-in-out infinite;
-  will-change: transform;
-}
-.hero-logo-emblem {
+.hero-inner {
   position: relative;
   z-index: 1;
-  width: 132px;
-  height: 132px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(390px, .92fr);
+  align-items: center;
+  gap: 24px;
+}
+.hero-copy-column { min-width: 0; }
+.crown-orbit-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 430px;
   display: grid;
   place-items: center;
-  border: 1px solid #2a2a33;
-  border-radius: 50%;
-  background: var(--obsidian);
-  box-shadow:
-    0 0 0 5px rgba(208, 208, 214, .025),
-    0 12px 34px rgba(0, 0, 0, .48),
-    0 0 18px rgba(208, 208, 214, .10);
-  overflow: hidden;
+  perspective: 1200px;
   transform-style: preserve-3d;
   transition: transform 420ms cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
 }
-.hero-logo-emblem img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
-  mix-blend-mode: lighten;
-  transform: translateZ(10px);
-}
-.hero-logo-halo {
+.crown-ambient-glow {
   position: absolute;
-  inset: -7px;
-  border: 1px solid rgba(208, 208, 214, .38);
+  width: 330px;
+  height: 330px;
   border-radius: 50%;
-  box-shadow:
-    0 0 12px rgba(208, 208, 214, .08),
-    inset 0 0 12px rgba(208, 208, 214, .05);
-  animation: hero-logo-halo 3.6s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(208, 208, 214, .14) 0%, rgba(208, 208, 214, .055) 28%, rgba(8, 8, 10, 0) 68%);
+  filter: blur(3px);
+  transform: translateZ(-40px);
   pointer-events: none;
-  will-change: transform, opacity;
 }
-@keyframes hero-logo-float {
-  0%, 100% { transform: translateY(0) translateZ(0) rotateX(3deg) rotateY(-12deg); }
-  50% { transform: translateY(-8px) translateZ(8px) rotateX(3deg) rotateY(12deg); }
+.crown-perspective {
+  position: relative;
+  width: 390px;
+  height: 390px;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  transform-style: preserve-3d;
 }
-@keyframes hero-logo-halo {
-  0%, 100% { opacity: .45; transform: scale(.96); }
-  50% { opacity: .9; transform: scale(1.04); }
+.crown-spinner {
+  position: absolute;
+  z-index: 3;
+  width: 210px;
+  height: 170px;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  animation: crown-360 10s linear infinite;
+  will-change: transform;
+}
+.crown-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: visible;
+}
+.crown-layer svg { width: 100%; height: 100%; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .48)); }
+.crown-layer-back { transform: translateZ(-10px) scale(.92); opacity: .78; }
+.crown-layer-front { transform: translateZ(10px); }
+@keyframes crown-360 {
+  from { transform: rotateY(0deg) rotateX(3deg) translateY(-8px); }
+  to { transform: rotateY(360deg) rotateX(3deg) translateY(-8px); }
+}
+.orbit-plane {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  transform: rotateX(68deg);
+  transform-style: preserve-3d;
+}
+.orbit-ring {
+  position: absolute;
+  inset: 62px 18px;
+  border: 1px solid rgba(208, 208, 214, .34);
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(208, 208, 214, .055);
+}
+.orbit-spin {
+  position: absolute;
+  inset: 62px 18px;
+  transform-style: preserve-3d;
+  animation: orbit-spin 12s linear infinite;
+  will-change: transform;
+}
+.orbit-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  transform-style: preserve-3d;
+}
+.orbit-item span {
+  display: block;
+  width: 58px;
+  height: 58px;
+  border: 1px solid #2a2a33;
+  border-radius: 50%;
+  background: #08080a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .42), 0 0 0 2px rgba(208, 208, 214, .08);
+  overflow: hidden;
+  transform: rotateX(-68deg);
+  animation: orbit-counter-spin 12s linear infinite;
+  will-change: transform;
+}
+.orbit-item img { width: 100%; height: 100%; object-fit: cover; }
+.orbit-item-one { transform: rotate(0deg) translateX(177px) rotate(0deg); }
+.orbit-item-two { transform: rotate(90deg) translateX(177px) rotate(-90deg); }
+.orbit-item-three { transform: rotate(180deg) translateX(177px) rotate(-180deg); }
+.orbit-item-four { transform: rotate(270deg) translateX(177px) rotate(-270deg); }
+@keyframes orbit-spin {
+  from { transform: rotateZ(0deg); }
+  to { transform: rotateZ(360deg); }
+}
+@keyframes orbit-counter-spin {
+  from { transform: rotateX(-68deg) rotateZ(0deg); }
+  to { transform: rotateX(-68deg) rotateZ(-360deg); }
 }
 .eyebrow, .section-kicker {
   color: var(--silver); text-transform: uppercase;
@@ -1314,6 +1377,26 @@ footer { border-top: 1px solid var(--metal); background: #0d0d10; }
   .nav-panel { margin-left: 24px; }
   .nav-links { gap: 14px; }
 }
+@media (max-width: 768px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .hero-copy-column { min-width: 0; }
+  .crown-orbit-stage {
+    height: 300px;
+  }
+  .crown-perspective {
+    width: 320px;
+    height: 320px;
+    transform: scale(.82);
+  }
+  .crown-ambient-glow {
+    width: 250px;
+    height: 250px;
+  }
+}
+
 @media (max-width: 720px) {
   .container { width: min(100% - 32px, 1180px); }
   body { padding-top: 104px; }
@@ -1501,6 +1584,8 @@ footer { border-top: 1px solid var(--metal); background: #0d0d10; }
   .visit-map iframe { height: 300px; }
 }
 @media (max-width: 460px) {
+  .crown-orbit-stage { height: 250px; }
+  .crown-perspective { transform: scale(.68); }
   .visit-map iframe { height: 250px; }
   .footer-disclaimer { width: min(100% - 32px, 1180px); }
   .catalog-note-actions {
@@ -1598,6 +1683,13 @@ footer { border-top: 1px solid var(--metal); background: #0d0d10; }
   .hero-logo-stage,
   .hero-logo-halo,
   .hero-logo-emblem {
+    animation: none !important;
+    transform: none !important;
+  }
+  .crown-orbit-stage,
+  .crown-spinner,
+  .orbit-spin,
+  .orbit-item span {
     animation: none !important;
     transform: none !important;
   }

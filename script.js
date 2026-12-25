@@ -608,23 +608,23 @@ function setupMagneticButton(button) {
 
 document.querySelectorAll(".hero-actions .button, .floating-whatsapp").forEach(setupMagneticButton);
 
-const heroLogoEmblem = document.querySelector(".hero-logo-emblem");
+const crownOrbitStage = document.querySelector(".crown-orbit-stage");
 
-function setupHeroLogoTilt() {
-  if (!heroLogoEmblem || !fineHover.matches || prefersReducedMotion.matches) return;
+function setupCrownOrbitTilt() {
+  if (!crownOrbitStage || !fineHover.matches || prefersReducedMotion.matches) return;
 
-  heroLogoEmblem.addEventListener("mousemove", event => {
-    const rect = heroLogoEmblem.getBoundingClientRect();
+  crownOrbitStage.addEventListener("mousemove", event => {
+    const rect = crownOrbitStage.getBoundingClientRect();
     const normalizedX = (event.clientX - rect.left) / rect.width - 0.5;
     const normalizedY = (event.clientY - rect.top) / rect.height - 0.5;
-    const rotateY = Math.max(-6, Math.min(6, normalizedX * 12));
-    const rotateX = Math.max(-6, Math.min(6, normalizedY * -12));
-    heroLogoEmblem.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`;
+    const rotateY = Math.max(-5, Math.min(5, normalizedX * 10));
+    const rotateX = Math.max(-4, Math.min(4, normalizedY * -8));
+    crownOrbitStage.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
   });
 
-  heroLogoEmblem.addEventListener("mouseleave", () => {
-    heroLogoEmblem.style.transform = "rotateX(0deg) rotateY(0deg) translateZ(0px)";
+  crownOrbitStage.addEventListener("mouseleave", () => {
+    crownOrbitStage.style.transform = "rotateX(0deg) rotateY(0deg)";
   });
 }
 
-setupHeroLogoTilt();
+setupCrownOrbitTilt();
